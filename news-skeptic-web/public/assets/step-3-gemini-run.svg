@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220">
+  <rect width="420" height="220" rx="12" fill="#0f172a"/>
+  <rect x="1" y="1" width="418" height="218" rx="11" fill="none" stroke="#222d42" stroke-width="2"/>
+  <!-- Browser tabs -->
+  <rect x="14" y="14" width="150" height="28" rx="7" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="28" cy="28" r="4" fill="#4ade80"/>
+  <text x="38" y="32" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#f59e0b">gemini.google.com</text>
+  <rect x="172" y="14" width="142" height="28" rx="7" fill="#182032" stroke="#334155"/>
+  <text x="184" y="32" font-family="system-ui, sans-serif" font-size="10.5" fill="#f1f5f9">vnexpress.net — Bài báo</text>
+  <!-- Main viewport split: Article + Side Panel -->
+  <rect x="14" y="50" width="236" height="154" rx="8" fill="#121826" stroke="#222d42"/>
+  <text x="26" y="72" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#cbd5e1">Trang báo bạn đang đọc</text>
+  <rect x="26" y="84" width="190" height="7" rx="3" fill="#222d42"/>
+  <rect x="26" y="98" width="208" height="7" rx="3" fill="#222d42"/>
+  <rect x="26" y="112" width="174" height="7" rx="3" fill="#222d42"/>
+  <rect x="26" y="136" width="206" height="52" rx="6" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" stroke-dasharray="4 3"/>
+  <text x="36" y="156" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#f59e0b">Mở sẵn tab Gemini đã đăng nhập</text>
+  <text x="36" y="172" font-family="system-ui, sans-serif" font-size="9.5" fill="#cbd5e1">Bấm Option+S / Alt+S để mở Side Panel</text>
+  <!-- Side panel -->
+  <rect x="258" y="50" width="148" height="154" rx="8" fill="#182032" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="272" cy="66" r="4" fill="#f59e0b"/>
+  <text x="282" y="70" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">News Skeptic</text>
+  <rect x="268" y="80" width="42" height="16" rx="8" fill="#f59e0b"/>
+  <text x="289" y="91" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#111827" text-anchor="middle">Tất cả</text>
+  <rect x="315" y="80" width="46" height="16" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="338" y="91" font-family="system-ui, sans-serif" font-size="8.5" fill="#94a3b8" text-anchor="middle">Trần trụi</text>
+  <text x="268" y="114" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#f59e0b">1. Trần trụi</text>
+  <rect x="268" y="121" width="124" height="5" rx="2" fill="#334155"/>
+  <rect x="268" y="131" width="108" height="5" rx="2" fill="#334155"/>
+  <text x="268" y="152" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#f59e0b">2. Soi lợi ích &amp; PR</text>
+  <rect x="268" y="159" width="118" height="5" rx="2" fill="#334155"/>
+  <rect x="268" y="178" width="126" height="18" rx="5" fill="#f59e0b"/>
+  <text x="331" y="190" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#111827" text-anchor="middle">Push Web công khai</text>
+</svg>

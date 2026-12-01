@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cài đặt — News Skeptic</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --success: #15803d;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --accent: #f59e0b;
+        --accent-hover: #fbbf24;
+        --success: #4ade80;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .hint {
+      font-weight: 400;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .hint a {
+      color: var(--accent);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 115px;
+      line-height: 1.45;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-row input {
+      flex: 1;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111827;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .actions-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Cài đặt News Skeptic</h1>
+      <p>API Key và System Prompt được lưu cục bộ trong trình duyệt, không gửi qua server trung gian.</p>
+    </header>
+
+    <section class="card">
+      <h2>Nguồn AI sử dụng</h2>
+      <label>
+        Chế độ kết nối
+        <select id="providerSelect">
+          <option value="web">Gemini Web (dùng tab gemini.google.com đang đăng nhập — không cần API Key)</option>
+          <option value="api">Gemini API (dùng API Key cá nhân)</option>
+        </select>
+        <span class="hint">
+          Chế độ Gemini Web tự động gửi bài sang tab gemini.google.com chạy nền và kéo câu trả lời về Side Panel, không làm bạn rời khỏi trang báo đang đọc.
+        </span>
+      </label>
+
+      <div id="webSettingsWrap" style="display:flex;flex-direction:column;gap:10px;">
+        <label>
+          Cuộc trò chuyện trên Gemini Web
+          <select id="webNewChatSelect">
+            <option value="reuse">Hỏi tiếp vào cuộc chat đang mở (mặc định, nhanh hơn)</option>
+            <option value="new">Mở cuộc chat mới (New Chat) cho mỗi bài báo</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="apiSettingsWrap" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <label>
+          Gemini API Key
+          <div class="input-row">
+            <input id="apiKeyInput" type="password" placeholder="AIza..." autocomplete="off" />
+            <button id="toggleKeyBtn" type="button">Hiện</button>
+          </div>
+          <span class="hint">
+            Lấy key miễn phí hoặc trả phí tại
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>.
+          </span>
+        </label>
+
+        <label>
+          Model mặc định
+          <select id="modelSelect"></select>
+        </label>
+
+        <label id="customModelWrap" class="hidden">
+          Tên model tùy chỉnh
+          <input id="customModelInput" type="text" placeholder="Ví dụ: gemini-3.8-flash" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Website cộng đồng (Push phản biện)</h2>
+      <label>
+        Địa chỉ website News Skeptic
+        <input id="publishUrlInput" type="text" placeholder="https://news-skeptic.pages.dev hoặc http://localhost:8788" />
+        <span class="hint">
+          URL website Cloudflare Pages của bạn để nút <strong>Push Web</strong> trên Side Panel gửi bài lên feed công khai.
+        </span>
+      </label>
+
+      <label>
+        Bút danh khi đăng bài (tùy chọn)
+        <input id="authorNameInput" type="text" placeholder="Ẩn danh" maxlength="40" />
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Tùy chỉnh System Prompt</h2>
+      <div id="promptsContainer"></div>
+    </section>
+
+    <div class="actions-bar">
+      <button id="resetPromptsBtn" type="button">Khôi phục prompt mặc định</button>
+      <div class="actions-right">
+        <span id="saveStatus" class="status-text"></span>
+        <button id="saveBtn" class="btn-primary" type="button">Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

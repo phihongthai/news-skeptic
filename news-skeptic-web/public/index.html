@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>News Skeptic — Đọc báo tỉnh táo, lột vỏ PR & phản biện AI</title>
+  <meta name="description" content="Chrome Extension đọc báo tỉnh táo: bóc tách sự thật trần trụi, soi lợi ích/PR, bắt lỗi logic và chia sẻ bản phản biện công khai." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="News Skeptic" />
+  <meta property="og:title" content="News Skeptic — Đọc báo tỉnh táo, lột vỏ PR & phản biện AI" />
+  <meta property="og:description" content="Bóc tách sự thật trần trụi, soi lợi ích/PR, bắt lỗi logic, rút bài học và hành động cụ thể ngay trên trình duyệt." />
+  <meta property="og:image" content="https://news-skeptic.pages.dev/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/assets/icon-48.png" />
+  <link rel="apple-touch-icon" href="/assets/icon-128.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Chuyển đến nội dung chính</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <img src="/assets/icon-48.png" alt="News Skeptic" class="brand-logo" width="24" height="24" />
+        <span translate="no">News Skeptic</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#feed">Bài phản biện</a>
+        <a href="#install">Cài Extension</a>
+        <button id="openPublishModalBtn" class="btn btn-primary btn-sm" type="button">+ Đăng phản biện</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+  <section class="hero">
+    <div class="container">
+      <span class="hero-tag" translate="no">Chrome Extension MV3 · Zero-backend</span>
+      <h1>Đọc báo tỉnh táo. Lột sạch vỏ PR trong 1 cú bấm.</h1>
+      <p class="hero-sub">
+        <span translate="no">News Skeptic</span> chạy ngay trên Side Panel khi bạn đọc báo: tách sạch nội dung bài viết, phân tích 6 góc nhìn (Trần trụi, Soi lợi ích, Bắt lỗi logic, Bài học, Hành động, Cơ hội) và cho phép đẩy thẳng link kèm bản phản biện lên đây để cộng đồng cùng đọc.
+      </p>
+      <div class="hero-cta">
+        <a href="/news-skeptic-extension.zip" download class="btn btn-primary">Tải Chrome Extension (.zip)</a>
+        <a href="#install" class="btn btn-outline">Hướng dẫn cài (30 giây)</a>
+        <a href="#feed" class="btn btn-outline">Xem bài vừa mổ xẻ ↓</a>
+      </div>
+
+      <h2 class="sr-only">Tính năng nổi bật</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>1 lần gọi — 6 góc nhìn</h3>
+          <p>Lột bỏ tính từ giật gân, chỉ thẳng ai hưởng lợi, bóc lỗi số liệu thiếu mẫu số và rút ra hành động thực tế cho người dân.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Dùng Gemini Web hoặc API Key</h3>
+          <p>Chạy thẳng qua tab gemini.google.com bạn đang đăng nhập hoặc gắn Gemini API Key cá nhân để stream nhanh 2–3 giây.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Push 1 click ra cộng đồng</h3>
+          <p>Thấy bài báo nào sặc mùi định hướng hoặc số liệu lập lờ? Bấm Push lên Web ngay trên Side Panel để tạo link chia sẻ.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="feed" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Bài phản biện mới từ cộng đồng</h2>
+        <div class="feed-controls">
+          <input
+            id="searchInput"
+            name="q"
+            class="search-input"
+            type="search"
+            aria-label="Tìm kiếm bài phản biện"
+            autocomplete="off"
+            placeholder="Tìm theo tiêu đề, nguồn báo…"
+          />
+          <button id="searchBtn" class="btn btn-outline btn-sm" type="button">Tìm</button>
+        </div>
+      </div>
+
+      <div id="postsList" class="posts-grid"></div>
+      <div id="loadMoreWrap" class="hidden" style="text-align:center;margin-top:24px;">
+        <button id="loadMoreBtn" class="btn btn-outline" type="button">Xem thêm bài phản biện</button>
+      </div>
+      <div id="feedEmpty" class="empty-box hidden" aria-live="polite">
+        Chưa có bài phản biện nào. Hãy bấm <strong>Push lên Web</strong> trên Chrome Extension hoặc đăng bài đầu tiên!
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Cài đặt Chrome Extension (30 giây)</h2>
+      </div>
+
+      <div class="callout-box">
+        <strong>Lưu ý quan trọng trước khi dùng (chế độ miễn phí không cần API Key):</strong>
+        Bạn cần <strong>đăng nhập và mở sẵn 1 tab <a href="https://gemini.google.com/app" target="_blank" rel="noreferrer">gemini.google.com</a></strong> trên trình duyệt Chrome. Khi bấm phân tích bài báo, extension sẽ chuyển sang tab Gemini để chạy trọn câu trả lời về Side Panel, xong bạn chuyển lại tab báo để đọc. Nếu muốn chạy ngầm nhanh 2–3 giây không chuyển tab, bấm <strong>⚙</strong> trên Side Panel và chuyển sang chế độ <strong>Gemini API</strong>.
+      </div>
+
+      <div class="steps-list">
+        <div class="step-card">
+          <img src="/assets/step-1-unzip.svg" alt="Bước 1: Tải và giải nén file zip" class="step-img" width="420" height="220" loading="lazy" />
+          <span class="step-num">Bước 1</span>
+          <h3>Tải &amp; giải nén Extension</h3>
+          <p><a href="/news-skeptic-extension.zip" download style="color:var(--accent);text-decoration:underline;">Tải file news-skeptic-extension.zip</a>, giải nén ra thư mục trên máy rồi mở <code translate="no">chrome://extensions/</code>.</p>
+        </div>
+        <div class="step-card">
+          <img src="/assets/step-2-load-unpacked.svg" alt="Bước 2: Bật Developer mode và Load unpacked" class="step-img" width="420" height="220" loading="lazy" />
+          <span class="step-num">Bước 2</span>
+          <h3>Load unpacked</h3>
+          <p>Bật <strong>Developer mode</strong> ở góc trên bên phải → bấm <strong>Load unpacked</strong> → chọn thư mục vừa giải nén.</p>
+        </div>
+        <div class="step-card">
+          <img src="/assets/step-3-gemini-run.svg" alt="Bước 3: Mở sẵn tab Gemini và bấm Option+S trên bài báo" class="step-img" width="420" height="220" loading="lazy" />
+          <span class="step-num">Bước 3</span>
+          <h3>Mở tab Gemini &amp; đọc báo</h3>
+          <p>Đăng nhập sẵn <code translate="no">gemini.google.com</code>, mở bài báo bất kỳ rồi bấm icon <span translate="no">News Skeptic</span> (hoặc <code translate="no">Option+S</code> / <code translate="no">Alt+S</code>). Bấm <strong>Push Web</strong> để đăng lên feed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span translate="no">News Skeptic</span> — Công cụ đọc tin tỉnh táo &amp; kho phản biện cộng đồng.
+    </div>
+  </footer>
+
+  <!-- Manual publish modal -->
+  <div id="publishModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
+    <form id="publishForm" class="modal-card">
+      <div class="modal-head">
+        <h3 id="publishModalTitle">Đăng link bài báo &amp; bản phản biện</h3>
+        <button id="closePublishModalBtn" class="btn btn-outline btn-sm" type="button">Đóng</button>
+      </div>
+      <label class="form-field">
+        Link bài báo gốc (http/https)
+        <input id="pubUrl" name="url" type="url" required autocomplete="off" spellcheck="false" placeholder="https://vnexpress.net/…" />
+      </label>
+      <label class="form-field">
+        Tiêu đề bài báo
+        <input id="pubTitle" name="title" type="text" required autocomplete="off" placeholder="Tiêu đề bài báo…" />
+      </label>
+      <label class="form-field">
+        Bút danh (tùy chọn)
+        <input id="pubAuthor" name="author_name" type="text" autocomplete="off" placeholder="Ẩn danh" maxlength="40" />
+      </label>
+      <label class="form-field">
+        Nội dung phản biện (Markdown)
+        <textarea id="pubContent" name="analysis_md" required autocomplete="off" placeholder="Dán kết quả phân tích từ News Skeptic…"></textarea>
+      </label>
+      <div id="pubError" class="error-text hidden" role="alert" aria-live="polite"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="submitPublishBtn" class="btn btn-primary" type="submit">Đăng công khai</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

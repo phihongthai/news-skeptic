@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220">
+  <rect width="420" height="220" rx="12" fill="#0f172a"/>
+  <rect x="1" y="1" width="418" height="218" rx="11" fill="none" stroke="#222d42" stroke-width="2"/>
+  <!-- Zip file -->
+  <rect x="34" y="54" width="130" height="92" rx="10" fill="#182032" stroke="#334155" stroke-width="1.5"/>
+  <rect x="48" y="68" width="34" height="18" rx="4" fill="#f59e0b"/>
+  <text x="65" y="81" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#111827" text-anchor="middle">ZIP</text>
+  <text x="48" y="106" font-family="ui-monospace, monospace" font-size="10.5" fill="#f1f5f9">news-skeptic-</text>
+  <text x="48" y="121" font-family="ui-monospace, monospace" font-size="10.5" fill="#f1f5f9">extension.zip</text>
+  <text x="48" y="137" font-family="system-ui, sans-serif" font-size="9.5" fill="#94a3b8">85 KB</text>
+  <!-- Arrow -->
+  <path d="M178 100 L224 100" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M217 93 L226 100 L217 107" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="201" y="88" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#f59e0b" text-anchor="middle">Giải nén</text>
+  <!-- Folder -->
+  <path d="M242 64 L286 64 L296 74 L384 74 C388 74 391 77 391 81 L391 140 C391 144 388 147 384 147 L242 147 C238 147 235 144 235 140 L235 71 C235 67 238 64 242 64 Z" fill="#182032" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="250" y="97" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#f1f5f9">news-skeptic-extension/</text>
+  <text x="250" y="116" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">├── manifest.json</text>
+  <text x="250" y="132" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">└── src/</text>
+  <!-- Bottom bar -->
+  <rect x="34" y="168" width="352" height="30" rx="7" fill="#121826" stroke="#222d42"/>
+  <text x="50" y="187" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">Chrome URL:</text>
+  <text x="134" y="187" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#f59e0b">chrome://extensions/</text>
+</svg>

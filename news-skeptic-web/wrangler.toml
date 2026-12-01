@@ -1,0 +1,8 @@
+name = "news-skeptic"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "news-skeptic-db"
+database_id = "0a951259-3aea-4fe2-ab35-add1f422231d"

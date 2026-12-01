@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News Skeptic</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name" translate="no">News Skeptic</span>
+        <span id="modelBadge" class="model-badge" translate="no"></span>
+      </div>
+      <div class="topbar-actions">
+        <button id="pushWebBtn" class="btn-ghost" title="Đăng link bài báo & phản biện lên website công khai">
+          Push Web
+        </button>
+        <button id="exportBtn" class="btn-ghost" title="Copy toàn bộ phân tích & Q&A dạng Markdown">
+          Export MD
+        </button>
+        <button id="optionsBtn" class="btn-icon" title="Cài đặt API Key & Prompt" aria-label="Cài đặt">
+          ⚙
+        </button>
+      </div>
+    </header>
+
+    <div id="tabChangeBanner" class="tab-banner hidden">
+      <span class="tab-banner-text">Bạn đã chuyển sang bài viết khác.</span>
+      <button id="analyzeNewTabBtn" class="btn-accent-sm">Phân tích bài mới</button>
+    </div>
+
+    <section id="articleCard" class="article-card hidden">
+      <div class="article-meta">
+        <span id="articleSite" class="article-site"></span>
+        <button id="refreshArticleBtn" class="btn-link" title="Đọc lại nội dung trang hiện tại">Làm mới</button>
+      </div>
+      <h1 id="articleTitle" class="article-title"></h1>
+    </section>
+
+    <nav class="mode-tabs" aria-label="Lọc góc nhìn phân tích">
+      <button class="mode-pill active" data-mode="all">Tất cả</button>
+      <button class="mode-pill" data-mode="naked_truth">Trần trụi</button>
+      <button class="mode-pill" data-mode="follow_the_money">Soi lợi ích</button>
+      <button class="mode-pill" data-mode="logic_audit">Bắt lỗi</button>
+      <button class="mode-pill" data-mode="lessons">Bài học</button>
+      <button class="mode-pill" data-mode="actions">Hành động</button>
+      <button class="mode-pill" data-mode="opportunities">Cơ hội</button>
+    </nav>
+
+    <main id="chatContainer" class="chat-container">
+      <div id="emptyState" class="empty-state" aria-live="polite">
+        <p id="emptyMessage">Đang lấy nội dung bài báo…</p>
+        <button id="retryExtractBtn" class="btn-secondary hidden">Thử đọc lại trang</button>
+        <button id="openOptionsEmptyBtn" class="btn-accent hidden">Nhập Gemini API Key</button>
+      </div>
+      <div id="messagesList" class="messages-list"></div>
+    </main>
+
+    <footer class="composer-area">
+      <div id="selectionChip" class="selection-chip hidden">
+        <button id="askSelectionBtn" class="selection-chip-btn"></button>
+        <button id="dismissSelectionBtn" class="selection-chip-close" title="Bỏ qua" aria-label="Bỏ qua">×</button>
+      </div>
+      <div class="composer-row">
+        <textarea
+          id="chatInput"
+          name="question"
+          rows="1"
+          aria-label="Nhập câu hỏi về bài báo"
+          autocomplete="off"
+          placeholder="Hỏi thêm về bài báo hoặc bôi đen từ lạ trên trang…"
+        ></textarea>
+        <button id="sendBtn" class="btn-send" title="Gửi (Enter)">Gửi</button>
+        <button id="stopBtn" class="btn-stop hidden" title="Dừng phản hồi">Dừng</button>
+      </div>
+      <label class="auto-explain-toggle">
+        <input type="checkbox" id="autoExplainCheckbox" />
+        <span>Tự động hỏi ngay khi bôi đen văn bản</span>
+      </label>
+    </footer>
+  </div>
+
+  <script src="../vendor/marked.umd.js"></script>
+  <script src="../vendor/purify.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

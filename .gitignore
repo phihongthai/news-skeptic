@@ -1,0 +1,18 @@
+# Dependencies & local build state
+node_modules/
+.wrangler/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets & local env
+.env
+.env.*
+.dev.vars
+
+# Local workspace management notes & unrelated projects
+AGENTS.md
+STATUS.md
+ig-suite/

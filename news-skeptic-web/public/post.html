@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>Chi tiết phản biện — News Skeptic</title>
+  <link rel="icon" type="image/png" href="/assets/icon-48.png" />
+  <link rel="apple-touch-icon" href="/assets/icon-128.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Chuyển đến nội dung chính</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <img src="/assets/icon-48.png" alt="News Skeptic" class="brand-logo" width="24" height="24" />
+        <span translate="no">News Skeptic</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="/#feed">← Tất cả bài phản biện</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container narrow">
+    <div id="loadingBox" class="empty-box" aria-live="polite" style="margin-top:36px;">Đang tải bài phản biện…</div>
+    <div id="errorBox" class="empty-box hidden" role="alert" aria-live="polite" style="margin-top:36px;"></div>
+
+    <article id="postDetail" class="hidden">
+      <header class="article-header">
+        <a href="/#feed" class="back-link">← Quay lại danh sách</a>
+        <h1 id="postTitle"></h1>
+        <div class="article-meta-bar">
+          <span id="postSite" class="post-site"></span>
+          <span>·</span>
+          <span id="postAuthor"></span>
+          <span>·</span>
+          <span id="postTime"></span>
+        </div>
+        <div class="article-actions">
+          <a id="sourceLink" class="btn btn-outline btn-sm" target="_blank" rel="noreferrer">Mở bài báo gốc ↗</a>
+          <button id="copyShareBtn" class="btn btn-primary btn-sm" type="button">Copy link chia sẻ</button>
+        </div>
+      </header>
+
+      <div class="filter-pills">
+        <button class="pill active" data-filter="all" type="button">Tất cả</button>
+        <button class="pill" data-filter="naked_truth" type="button">Trần trụi</button>
+        <button class="pill" data-filter="follow_the_money" type="button">Soi lợi ích</button>
+        <button class="pill" data-filter="logic_audit" type="button">Bắt lỗi</button>
+        <button class="pill" data-filter="lessons" type="button">Bài học</button>
+        <button class="pill" data-filter="actions" type="button">Hành động</button>
+        <button class="pill" data-filter="opportunities" type="button">Cơ hội</button>
+      </div>
+
+      <section id="analysisBody" class="markdown-body"></section>
+
+      <section id="qaSection" class="hidden">
+        <h2 style="font-size:18px;margin-bottom:10px;">Hỏi đáp &amp; Giải nghĩa thuật ngữ đi kèm</h2>
+        <div id="qaBody" class="markdown-body"></div>
+      </section>
+
+      <section id="otherPerspectivesSection" class="hidden" style="margin-bottom:28px;">
+        <h2 style="font-size:18px;margin-bottom:12px;">Góc nhìn phản biện khác cho cùng bài báo này</h2>
+        <div id="otherPerspectivesList" class="posts-grid"></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Phân tích được chia sẻ qua <a href="/" style="color:var(--accent);">News Skeptic</a>.
+    </div>
+  </footer>
+
+  <script src="/vendor/marked.umd.js"></script>
+  <script src="/vendor/purify.min.js"></script>
+  <script src="/post.js"></script>
+</body>
+</html>
